@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos y Terapias | AMA CHILE</title>
+    <link rel="stylesheet" href="styles/terapias.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-content">
+        <header class="section-header">
+            <h1>Terapias Antroposóficas</h1>
+            <div class="underline"></div>
+            <p>Explora nuestras disciplinas basadas en la medicina antroposófica.</p>
+        </header>
+        
+        <section id="lista-cursos-section">
+            <div class="grid-cursos" id="grid-cursos">
+                </div>
+        </section>
+
+        <section id="detalle-curso" class="detalle-view" style="display:none;">
+            <div class="detalle-card">
+                <button class="btn-back" onclick="cerrarDetalle()">← Volver a los cursos</button>
+                <div class="detalle-flex">
+                    <div class="detalle-img-container">
+                        <img id="imagen-detalle" src="" alt="">
+                    </div>
+                    <div class="detalle-info">
+                        <h2 id="titulo-detalle"></h2>
+                        <div id="texto-detalle" class="texto-completo"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // CARGA DE HEADER Y FOOTER
+        async function cargarComponentes() {
+            try {
+                const h = await fetch('header.html');
+                document.getElementById('header-placeholder').innerHTML = await h.text();
+                const f = await fetch('footer.html');
+                document.getElementById('footer-placeholder').innerHTML = await f.text();
+            } catch (e) { console.error("Error cargando componentes", e); }
+        }
+        cargarComponentes();
+
+        // BASE DE DATOS DE CURSOS (Textos completos con backticks para multilínea)
+        const cursos = [
+            { 
+                id: 1, 
+                titulo: "Músico Terapia", 
+                desc: `La músicoterapia antroposófica no busca una liberación de las emociones a tráves de la expresión artística, sino el vivenciar y ejercitar la incorporación del equilibrio perdido, Lo sanador. El proceso que trabajamos penetra en nuestra vivencia profundamente y también se metamorfosea.`, 
+                img: "img/musicoterapia.jpg" 
+            },
+            { 
+                id: 2, 
+                titulo: "Masaje Rítmico", 
+                desc: `El Masaje Rítmico permite restaurar las fuerzas vitales del ser humano, activando sus propias fuerzas de curación a través de secuencias, cualidades y toques específicos que permiten armonizar El pensar (Sistema Neurosensorial - cabeza) El sentir (Sistema Rítmico - tórax) El hacer (Sistema Metabólico Motor - abdomen y miembros.) Como a su vez armonizan el Cuerpo Físico, el Cuerpo Vital, el Cuerpo Emocional y el Yo. Los diferentes aceites y ungüentos utilizados contienen substancias con propiedades específicas, que serán individualizados de acuerdo al diagnóstico y requerimiento del paciente. Se necesitan 12 sesiones en general para que el masaje sea efectivo y duradero.`, 
+                img: "img/masaje.jpg" 
+            },
+            { 
+                id: 3, 
+                titulo: "Canto Terapia", 
+                desc: `En Canto terapia se trabaja con las fuerzas arquetípicas que constituyen el ser humano a nivel físico, anímico y espiritual. A través de los ejercicios canto terapéuticos que son compuestos por distintas consonantes y vocales aparte de elementos musicales, el paciente con la resonancia de su voz, ritmo respiratorio y determinados movimientos corporales, despierta la manifestación de esta fuerza que pueden así desdoblar su poder terapéutico en un gran número de disturbios y enfermedades físicos y anímicos. La herramienta es la propia voz del paciente.`, 
+                img: "img/canto.jpg" 
+            },
+            { 
+                id: 4, 
+                titulo: "Euritmia", 
+                desc: `La euritmia terapéutica nace a través de movimientos corporales específicos, y así podemos "hacer resonar" interiormente las fuerzas formativas arquetípicas ocultas en la palabra y la música. Ya sea como Logos, sonido o vibración, es la fuerza creadora y formadora por excelencia de todo lo existente, es así que la sonoridad de una consonante plasmará una forma específica con una fuerza creativa muy distinta a una vocal; lo mismo ocurre en nosotros con tonos o acordes, si lo vemos desde lo musical. Estos movimientos o "sonidos hechos visibles" traen nuevamente los arquetipos sanos que un órgano enfermo ha perdido (puede ser en su forma o función); trae equilibrio saludable a flujos anímicos que en la persona enferma están bloqueados o dañados. Trabajamos también con tendencias que aún no llegan a manifestarse en el cuerpo físico, pues la euritmia trabaja desde aquella esfera de salud que todos tenemos y que es aquella que sostiene como un todo, como una unidad, todo nuestro ser.`, 
+                img: "img/euritmia.jpg" 
+            },
+            { 
+                id: 5, 
+                titulo: "Pedagogía Curativa", 
+                desc: `Las dificultades en la vida anímica se manifiestan a través del pensamiento, el sentimiento o la voluntad y pueden también mermar el despliegue de las habilidades sociales; la terapia resuelve de manera integral a través de un ambiente amoroso, tanto las afectaciones físicas como psíquicas, a través de lo lúdico y de lo artístico. El quehacer artístico en la educación y en la terapia actúa desde la vida emotiva, y con apoyo en el sistema rítmico, modelando en lo físico-motor y en lo neuro-sensorial a través de la experiencia.`, 
+                img: "img/pedagogia.jpg" 
+            },
+            { 
+                id: 6, 
+                titulo: "Enfermería Antroposófica", 
+                desc: `La Enfermería antroposófica extiende el arte y la ciencia de la enfermería a un una vista ampliada del ser humano como un ser espiritual dentro de un cuerpo físico. Caminamos el sendero con el paciente en su camino hacia la curación. El camino del paciente es respetado y apoyado dentro de su proceso de curación individual. Las enfermeras Antroposóficas tienen por objeto apoyar la capacidad innata del paciente para curar ofreciendo apoyo y afecto a modo de actitud interior de la enfermera. El paciente experimenta una sensación de bienestar y una sensación de salud que se extiende más allá del cuerpo físico por sí solo. La enfermera antroposófica trabaja con las fuerzas del corazón, que es el sanador más grande.`, 
+                img: "img/enfermeria.jpg" 
+            },
+            { 
+                id: 7, 
+                titulo: "Terapia del Habla", 
+                desc: `“El habla es uno de los medios esenciales de comunicación entre las personas. Pero es mucho más que un medio de transmisión de información: en el habla se plasma la totalidad de la personalidad. Cada persona tiene su propia voz, una melodía del habla y una articulación individuales. En cada palabra participa con todo su ser: transmite pensamientos y sentimientos con ayuda de la voz.”<br><br>“La articulación del habla terapéutica permite también no solo el tratamiento de alteraciones del habla o la palabra sino también es de interés en el campo de la medicina general internista, medicina psicosomática, psiquiatría y pedagogía curativa, ya que actúan fundamentalmente sobre la relación de cuerpo alma y espíritu.”`, 
+                img: "img/habla.jpg" 
+            },
+            { 
+                id: 8, 
+                titulo: "Terapia Biográfica", 
+                desc: `Terapia biográfica: Es un proceso en el cual se recorre la propia biografía a la luz de las leyes biográficas generales y personales, despertando la consciencia de si mismo, esto dará el sentido a la voluntad para sanar, transformar, resignificar aquello que no me permite caminar mi biografía con mayor libertad interior. El trabajo de desarrollo humano con la propia Biografía se fundamenta en la concepción del ser humano desarrollada por el creador de la Antroposofía, Rudolf Steiner (1861-1925).<br><br>Bernard Lievegoed (1905-1992), fue un médico psiquiatra holandés que estudió y sistematizó las leyes de la biografía humana, las que están fundamentadas en la concepción atroposófica del ser humano. A los 76 años publicó su libro “Fases de la vida”.<br><br>Gudrun Burkhard (1929), médico brasilera profundizó estos estudios y creó el trabajo biográfico como camino de desarrollo humano. Ha publicado varios libros: “Tomar las riendas de la vida”, “Metodología Biográfica”, “Hombre Mujer”.`, 
+                img: "img/biografica.jpg" 
+            },
+            { 
+                id: 9, 
+                titulo: "Arteterapia", 
+                desc: `“Arteterapia antroposófica va más allá de la mera expresión, aunque a veces sea lo primero que necesita un paciente, expresar el dolor, el estado de shock, miedo, rabia o frustración. Arteterapia antroposófica en primer lugar no se entiende como una terapia de expresión más, sino, se trata de una terapia de impresión. Queremos proporcionar al paciente impresiones, a través de su propio hacer artístico que le impulsen a desarrollar nuevas facultades, o develar capacidades que ya llevaba dentro, activar su propio ser a todos los niveles, desde sus funciones orgánicas a las que se llega por ejemplo a través de la escultura con barro o se activa por medio del color.”`, 
+                img: "img/arteterapia.jpg" 
+            }
+        ];
+
+        // RENDERIZAR CARDS
+        const grid = document.getElementById('grid-cursos');
+        cursos.forEach(c => {
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="card-image" style="background-image: url('${c.img}')"></div>
+                    <div class="card-content">
+                        <h3>${c.titulo}</h3>
+                        <p>${c.desc.substring(0, 120)}...</p>
+                        <button class="btn-ver" onclick="verMas(${c.id})">Saber más</button>
+                    </div>
+                </div>`;
+        });
+
+        function verMas(id) {
+            const c = cursos.find(item => item.id === id);
+            document.getElementById('lista-cursos-section').style.display = 'none';
+            document.getElementById('detalle-curso').style.display = 'block';
+            
+            document.getElementById('titulo-detalle').innerText = c.titulo;
+            document.getElementById('imagen-detalle').src = c.img;
+            // Aquí pasamos el texto COMPLETO tal cual lo guardamos arriba
+            document.getElementById('texto-detalle').innerHTML = `<p>${c.desc}</p>`;
+            window.scrollTo(0,0);
+        }
+
+        function cerrarDetalle() {
+            document.getElementById('lista-cursos-section').style.display = 'block';
+            document.getElementById('detalle-curso').style.display = 'none';
+        }
+    </script>
+        <script src="js/header.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

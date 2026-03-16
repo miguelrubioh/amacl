@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profesionales Relacionados | AMA CHILE</title>
+    <link rel="stylesheet" href="styles/profesionales.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-content">
+        <header class="section-header center-content">
+            <h1>Profesionales Relacionados</h1>
+            <div class="underline"></div>
+            <p class="subtitle">Directorio completo de nuestra red de especialistas.</p>
+        </header>
+
+        <section class="filter-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, especialidad o correo..." onkeyup="filtrarProfesionales()">
+            </div>
+            <div class="category-filters" id="categoryFilters">
+                <button class="filter-btn active" onclick="filtrarCategoria('Todos')">Todos</button>
+            </div>
+        </section>
+
+        <div class="stats-info center-content">
+            <span id="contador">Cargando profesionales...</span>
+        </div>
+
+        <section class="profesionales-grid" id="profesionalesGrid">
+            </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Base de datos completa procesada
+        const profesionales = [
+            { a: "Pedagogía Curativa", n: "Militza Farga", c: "mili.farga@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Terapeuta Biográfica", n: "Pilar Donoso", c: "pilardonosovera@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Terapeuta Biográfica", n: "Virginia Fleming", c: "virginia.fleming@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Terapia del Habla", n: "Andrea Bruna", c: "abrunav@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Terapia del Habla", n: "Pilar Araya", c: "", w: "", t: "" },
+            { a: "Psicomotricista", n: "Solange Butendieck", c: "solbutenddieck@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Psicomotricista", n: "Alondra Rojas", c: "alondra.rojas@gmail.com", w: "", t: "" },
+            { a: "Terapeuta Artística", n: "Cristina García", c: "", w: "www.vivephoenix.cl", t: "" },
+            { a: "Terapeuta Artística", n: "Virginia Rioseco", c: "virginiariosepe@gmail.com", w: "", t: "" },
+            { a: "Terapeuta Artística", n: "Sofie Silva Mella", c: "sofie.silvamella@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Masaje Rítmico", n: "Cecilia Mundaca", c: "cecimundaca@gmail.com", w: "", t: "" },
+            { a: "Masaje Rítmico", n: "Marisol Gutiérrez", c: "gutierrez.marisol1@gmail.com", w: "", t: "+56974913485" },
+            { a: "Masaje Rítmico", n: "Maricel Yañez", c: "maricelyaz@yahoo.es", w: "", t: "" },
+            { a: "Masaje Rítmico", n: "Leyla Miranda", c: "leylamir@gmail.com", w: "", t: "+56999690902" },
+            { a: "Masaje Rítmico", n: "M. Fernanda Gutiérrez", c: "mfggrez@gmail.com", w: "", t: "" },
+            { a: "Masaje Rítmico", n: "Yasna Paredes", c: "", w: "www.gealys.cl", t: "" },
+            { a: "Masaje Rítmico", n: "Sharon Arce", c: "", w: "www.yohanan.cl", t: "" },
+            { a: "Cabalgata Terapéutica", n: "Daniela Acuña", c: "daniela.acuna.b@gmail.com", w: "", t: "" },
+            { a: "Cabalgata Terapéutica", n: "Esperanza Silva", c: "esilva@chileactores.cl", w: "www.yohanan.cl", t: "" },
+            { a: "Cabalgata Terapéutica", n: "Silvia Godoy", c: "kugodoku@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Cantoterapeutas", n: "Regula Tanner", c: "tannrgula2012@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Cantoterapeutas", n: "Natalia Gómez", c: "natg@hotmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Cantoterapeutas", n: "Annarosa Arredondo", c: "ani.arredondo@gmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Mary Paz Norambuena", c: "marypazdelc@hotmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Gabriela Lehmann", c: "marypazdelc@hotmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Claudia San Martín", c: "elinclau@yahoo.es", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Susana Contreras", c: "sowellen1@gmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Elizabeth Brito", c: "elibrito@gmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Sandra Stolzenback", c: "jorgetron@manquehue.net", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Ana María Neira", c: "brunaraul@gmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "María Fernanda Olivares", c: "Maríafernandaolivaresreyes@gmail.com", w: "www.gealys.cl", t: "" },
+            { a: "Cantoterapeutas", n: "Geraldine Rast", c: "geraldinerast@gmail.com", w: "", t: "" },
+            { a: "Cantoterapeutas", n: "Pablo Yovane", c: "pabloyovane@gmail.com", w: "www.vivephoenix.cl", t: "" },
+            { a: "Psicólogos", n: "Elizabeth Orellana Rios", c: "elizabeth.psicoterapeuta@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Magaly Esperanza Cruz", c: "magadalia@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Varinia Barría León", c: "conlunacreciente@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Eduardo Ariel Svart", c: "svart@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Adriana Masieri", c: "masieri@vivephoenix.cl", w: "www.vivephoenix.cl", t: "" },
+            { a: "Psicólogos", n: "Paz Acuña", c: "pantoniab@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Karin Biedermann", c: "karin.biedermann.calcagni@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Patricia Bulling", c: "psicobulling@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Gabions Pléyades", c: "vivianagrv@gmail.com", w: "", t: "" },
+            { a: "Psicólogos", n: "Katherine Roger", c: "katherinerog@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Psicólogos", n: "Danirela Weaver", c: "daniellaweaver@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Psicólogos", n: "Luz Dodge", c: "", w: "www.rucanulan.cl", t: "" },
+            { a: "Psicólogos", n: "Anita Bernal", c: "", w: "www.rucanulan.cl", t: "" },
+            { a: "Enfermeras", n: "Micaela Ponce Valenzuela", c: "micaela.ponce.v@gmail.com", w: "", t: "" },
+            { a: "Enfermeras", n: "Sofía Macarena Gaete Arce", c: "sofi.gaete@gmail.com", w: "", t: "" },
+            { a: "Enfermeras", n: "Valeska Nataly Lobos García", c: "vlobosgarcia19@gmail.com", w: "", t: "" },
+            { a: "Enfermeras", n: "Erika Rivera Vergara", c: "erikariveravergara@gmail.com", w: "www.yohanan.cl", t: "" },
+            { a: "Enfermeras", n: "Antonia Olavarria", c: "a.radrigan@gmail.com", w: "", t: "" },
+            { a: "Enfermeras", n: "Cecilia Valdebenito", c: "", w: "", t: "" },
+            { a: "Enfermeras", n: "Gabriela Monsalve Espinosa", c: "gmonsalvee@udd.cl", w: "", t: "" },
+            { a: "Enfermeras", n: "Katherine Leyton Quezada", c: "kleyton@udd.cl", w: "", t: "" },
+            { a: "Enfermeras", n: "María Cecilia Roldán", c: "rola915@hotmail.com", w: "", t: "" },
+            { a: "Enfermeras", n: "María Jacqueline Celis", c: "granjamonteluz@gmail.com", w: "", t: "" },
+            { a: "Enfermeras", n: "María Rebeca Valdés Arias", c: "valdesrebeca@gmail.com", w: "", t: "" },
+            { a: "Euritmia", n: "Mª José Contreras", c: "cote.contreras.vega@gmail.com", w: "", t: "" },
+            { a: "Euritmia", n: "Camila Gajardo", c: "camila@auritmus.cl", w: "", t: "" },
+            { a: "Euritmia", n: "Verónica Ortúzar", c: "veronicaortuzar@gmail.com", w: "", t: "" },
+            { a: "Euritmia", n: "Mercedes Parrado", c: "mechelina7@yahoo.com", w: "", t: "" },
+            { a: "Euritmia", n: "Consuelo Vallespir", c: "mcvallespir@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Dangella Romero (Nutri)", c: "nutrevital.cl@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Flavia Torres Ayala (Enf)", c: "flavia.torresa@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Valeria Hernandez (Nutri)", c: "nutricion.vhf@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Karla V. Ramírez (Enf)", c: "kavirc@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Viviana Mansilla Muñoz (Q.F)", c: "mansillaviviana05@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Alda González Rojas (T.O)", c: "aldgonzalez.r@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Trinidad Leniz Eguiguren (Med)", c: "trinileniz@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Tania Chambel Randolph (Psic)", c: "tania.chambel@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Marcela Brieba Cerda (Psic)", c: "marcelabrieba@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Claudia Miranda Pizarro (Q.F)", c: "alquimistayfarmaceutica@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Rodrigo Rodriguez Nuñez (Med)", c: "r.rod.nu@gmail.com", w: "", t: "" },
+            { a: "Terapeutas en Formación", n: "Bernardita Rojas Baeza (Enf)", c: "bernyrb18@gmail.com", w: "", t: "" }
+        ];
+
+        let catActual = "Todos";
+
+        async function cargarComunes() {
+            try {
+                const h = await fetch('header.html');
+                if (h.ok) document.getElementById('header-placeholder').innerHTML = await h.text();
+                const f = await fetch('footer.html');
+                if (f.ok) document.getElementById('footer-placeholder').innerHTML = await f.text();
+            } catch (e) { console.error(e); }
+        }
+
+        function init() {
+            const container = document.getElementById('categoryFilters');
+            const categorias = ["Todos", ...new Set(profesionales.map(p => p.a))];
+            
+            categorias.forEach(cat => {
+                if(cat === "Todos") return;
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.innerText = cat;
+                btn.onclick = () => filtrarCategoria(cat);
+                container.appendChild(btn);
+            });
+            render(profesionales);
+        }
+
+        function render(lista) {
+            const grid = document.getElementById('profesionalesGrid');
+            const cont = document.getElementById('contador');
+            grid.innerHTML = '';
+            cont.innerText = `Resultados encontrados: ${lista.length}`;
+
+            lista.forEach(p => {
+                grid.innerHTML += `
+                    <div class="prof-card">
+                        <div class="prof-info">
+                            <span class="prof-tag">${p.a}</span>
+                            <h3>${p.n}</h3>
+                            <div class="prof-contact-details">
+                                ${p.c ? `<p class="detail-item"><strong>Email:</strong> <a href="mailto:${p.c}">${p.c}</a></p>` : ''}
+                                ${p.t ? `<p class="detail-item"><strong>Tel:</strong> ${p.t}</p>` : ''}
+                                ${p.w ? `<p class="detail-item"><strong>Web:</strong> <a href="http://${p.w.replace('http://','')}" target="_blank">${p.w}</a></p>` : ''}
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function filtrarCategoria(c) {
+            catActual = c;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.innerText === c));
+            ejecutarFiltro();
+        }
+
+        function filtrarProfesionales() { ejecutarFiltro(); }
+
+        function ejecutarFiltro() {
+            const txt = document.getElementById('searchInput').value.toLowerCase();
+            const res = profesionales.filter(p => {
+                const matchTxt = p.n.toLowerCase().includes(txt) || p.a.toLowerCase().includes(txt) || p.c.toLowerCase().includes(txt);
+                const matchCat = catActual === "Todos" || p.a === catActual;
+                return matchTxt && matchCat;
+            });
+            render(res);
+        }
+
+        cargarComunes();
+        init();
+    </script>
+    <script src="js/header.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

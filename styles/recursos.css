@@ -1,0 +1,166 @@
+:root {
+    --morado: #5D1A6F;
+    --amarillo: #E9A825;
+    --borde: #e0e0e0;
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background: #fff; 
+    color: #333; 
+    margin: 0; 
+}
+
+/* SEPARACIÓN CON EL HEADER: 100px para que no choque con el menú */
+.main-content { 
+    padding: 100px 10% 60px 10%; 
+}
+
+/* CLASE PARA CENTRAR TÍTULOS */
+
+
+.section-header h1 {
+    color: var(--morado);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+/* Línea decorativa bajo el título principal */
+.underline {
+    width: 100px;
+    height: 4px;
+    background-color: var(--amarillo);
+    margin-bottom: 50px;
+}
+
+.section-title { 
+    font-size: 2rem; 
+    margin-bottom: 40px; 
+    color: var(--morado); 
+    font-weight: 600; 
+}
+
+.highlight { 
+    color: var(--amarillo); 
+}
+
+/* CARDS GRID */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.card-item {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.card-item:hover { 
+    box-shadow: 0 10px 25px rgba(93, 26, 111, 0.15); 
+    border-color: var(--amarillo);
+}
+
+.card-img {
+    height: 180px;
+    /* CAMBIO CLAVE: de 'contain' a 'cover' para llenar todo el espacio */
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    /* Añadimos un leve borde interno para que los logos blancos no se pierdan */
+    border: 1px solid #f0f0f0; 
+}
+
+.card-info h3 { 
+    font-size: 0.95rem; 
+    color: #444; 
+    margin-bottom: 12px; 
+    font-weight: 600; 
+}
+
+.link-ir { 
+    font-size: 0.85rem; 
+    color: #fff; 
+    background-color: var(--morado);
+    padding: 6px 20px;
+    text-decoration: none; 
+    font-weight: bold; 
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.link-ir:hover { 
+    background-color: var(--amarillo);
+    color: #fff;
+}
+
+/* MATERIAL EDUCATIVO */
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.edu-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+
+.edu-img { height: 220px; background-size: cover; background-position: center; }
+
+.edu-info { padding: 25px; text-align: left; }
+.edu-info h3 { color: var(--morado); margin-bottom: 15px; font-size: 1.3rem; }
+.edu-info p { font-size: 0.95rem; color: #666; margin-bottom: 20px; line-height: 1.5; }
+
+.edu-info button {
+    background: var(--amarillo);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edu-info button:hover {
+    background: var(--morado);
+    transform: translateY(-2px);
+}
+
+/* MODAL / DETALLE */
+.detalle-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(45, 10, 55, 0.85); /* Fondo morado oscuro transparente */
+    display: flex; justify-content: center; align-items: center;
+    z-index: 2000;
+}
+
+.detalle-container {
+    background: white; width: 90%; max-width: 800px;
+    max-height: 85vh; overflow-y: auto; border-radius: 20px;
+    position: relative;
+}
+
+.btn-cerrar { 
+    position: absolute; top: 20px; right: 20px; 
+    background: white; border-radius: 50%; width: 40px; height: 40px; 
+    border: 2px solid var(--morado); cursor: pointer; font-size: 1.2rem; 
+    color: var(--morado); font-weight: bold;
+}
+
+.detalle-header { height: 300px; background-size: cover; background-position: center; }
+.detalle-body { padding: 40px; }
+.detalle-body h2 { color: var(--morado); margin-bottom: 20px; font-size: 2rem; }
+.detalle-body p { line-height: 1.8; color: #444; font-size: 1.1rem; }

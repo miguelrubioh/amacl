@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos y Red | AMA CHILE</title>
+    <link rel="stylesheet" href="styles/recursos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-content" id="main-recursos">
+        <header class="section-header center-content">
+            <h1>Red de Apoyo y Recursos</h1>
+            <div class="underline"></div>
+        </header>
+
+        <section class="recursos-section">
+            <h2 class="section-title center-content"><span class="highlight">Centros</span> Médicos</h2>
+            <div class="cards-grid">
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>ANAMARIADUARTE.COM</h3>
+                        <a href="http://anamariaduarte.com" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>EGREGORASALUD.CL</h3>
+                        <a href="http://egregorasalud.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1527613426441-4da17471b66d?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>GEALYS.CL</h3>
+                        <a href="http://gealys.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1445510491599-c391e8046a68?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>YOHANAN.CL</h3>
+                        <a href="http://yohanan.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>VIVEPHOENIX.CL</h3>
+                        <a href="http://vivephoenix.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recursos-section">
+            <h2 class="section-title center-content"><span class="highlight">Conoce nuestras</span> farmacias asociadas</h2>
+            <div class="cards-grid">
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1586015555751-63bb77f4322a?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>FARMACIATRIODO.CL</h3>
+                        <a href="http://farmaciatriodo.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1576602976047-174e57a47881?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>ALQUIMIST.CL</h3>
+                        <a href="http://alquimist.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+                <div class="card-item">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1614859324967-bdf281fbc651?q=80&w=400')"></div>
+                    <div class="card-info">
+                        <h3>WELEDA.CL</h3>
+                        <a href="http://weleda.cl" target="_blank" class="link-ir">IR</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="recursos-section">
+            <h2 class="section-title center-content"><span class="highlight">Material</span> Educativo</h2>
+            <div class="edu-grid" id="edu-grid-container"></div>
+        </section>
+    </main>
+
+    <section id="detalle-material" class="detalle-overlay" style="display:none;">
+        <div class="detalle-container">
+            <button class="btn-cerrar" onclick="cerrarDetalle()">✕</button>
+            <div class="detalle-header" id="det-img"></div>
+            <div class="detalle-body">
+                <h2 id="det-titulo"></h2>
+                <div id="det-contenido"></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        const materialData = [
+            {
+                id: 1,
+                titulo: "Fortalecimiento Inmune y COVID-19",
+                intro: "La mirada antroposófica ante los desafíos inmunológicos actuales.",
+                contenido: "El sistema inmunitario no es solo una barrera mecánica, sino una expresión de nuestra organización calórica. Para el COVID-19, recomendamos fortalecer el 'calor anímico' a través de baños rítmicos y el uso consciente de sustancias como la Echinacea y el Cuprum.",
+                img: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?q=80&w=600"
+            },
+            {
+                id: 2,
+                titulo: "Manejo del Estrés y Ansiedad",
+                intro: "Cómo equilibrar el sistema neurosensorial en un mundo acelerado.",
+                contenido: "El estrés moderno agota nuestras reservas vitales. La medicina antroposófica sugiere la importancia del ritmo (sueño, alimentación y respiración) junto con aplicaciones externas de aceites de lavanda para calmar el pensamiento rumiante.",
+                img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=600"
+            },
+            {
+                id: 3,
+                titulo: "Alimentación Biodinámica",
+                intro: "Vitalidad que nutre no solo el cuerpo, sino el espíritu.",
+                contenido: "Los alimentos cultivados bajo principios biodinámicos conservan fuerzas de vida superiores. Entender la relación entre los procesos de la planta y los órganos humanos permite una nutrición verdaderamente terapéutica.",
+                img: "https://images.unsplash.com/photo-1512438248247-f0f2a5a8b7f0?q=80&w=600"
+            },
+            {
+                id: 4,
+                titulo: "Ritmos Diarios y Salud",
+                intro: "La importancia de la alternancia rítmica en la prevención de enfermedades.",
+                contenido: "El ritmo es el portador de la vida. Desde la respiración hasta el ciclo circadiano, mantener una estructura horaria saludable permite que las fuerzas de autocuración del organismo operen de manera óptima.",
+                img: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?q=80&w=600"
+            },
+            {
+                id: 5,
+                titulo: "Terapias Artísticas",
+                intro: "El arte como medicina para el alma y la armonización de procesos biológicos.",
+                contenido: "La pintura, el modelado y la euritmia no son solo expresiones creativas, sino herramientas clínicas que ayudan a reequilibrar la relación entre el sistema metabólico y el neurosensorial.",
+                img: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=600"
+            }
+        ];
+
+        async function cargarComponentes() {
+            try {
+                const header = await fetch('header.html');
+                if (header.ok) document.getElementById('header-placeholder').innerHTML = await header.text();
+                const footer = await fetch('footer.html');
+                if (footer.ok) document.getElementById('footer-placeholder').innerHTML = await footer.text();
+            } catch (err) {
+                console.error("Error cargando componentes:", err);
+            }
+        }
+
+        function cargarMaterial() {
+            const container = document.getElementById('edu-grid-container');
+            materialData.forEach(item => {
+                container.innerHTML += `
+                    <div class="edu-card">
+                        <div class="edu-img" style="background-image: url('${item.img}')"></div>
+                        <div class="edu-info">
+                            <h3>${item.titulo}</h3>
+                            <p>${item.intro}</p>
+                            <button onclick="abrirDetalle(${item.id})">Leer más</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function abrirDetalle(id) {
+            const data = materialData.find(i => i.id === id);
+            document.getElementById('det-titulo').innerText = data.titulo;
+            document.getElementById('det-contenido').innerHTML = `<p>${data.contenido}</p>`;
+            document.getElementById('det-img').style.backgroundImage = `url('${data.img}')`;
+            document.getElementById('detalle-material').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarDetalle() {
+            document.getElementById('detalle-material').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        cargarComponentes();
+        cargarMaterial();
+    </script>
+        <script src="js/header.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

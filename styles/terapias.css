@@ -1,0 +1,168 @@
+:root {
+    --morado: #5D1A6F;
+    --amarillo: #E9A825;
+    --gris-claro: #f4f4f9;
+    --texto: #333;
+    --blanco: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--gris-claro);
+    color: var(--texto);
+}
+
+.main-content {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h1 {
+    color: var(--morado);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.underline {
+    width: 60px;
+    height: 4px;
+    background-color: var(--amarillo);
+    margin: 0 auto 20px;
+    border-radius: 2px;
+}
+
+/* Grid de Cursos */
+.grid-cursos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--blanco);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    color: var(--morado);
+    margin: 0 0 15px 0;
+    font-size: 1.4rem;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #666;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.btn-ver {
+    background-color: var(--amarillo);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    align-self: flex-start;
+}
+
+.btn-ver:hover {
+    background-color: #d1951e;
+}
+
+/* Vista Detalle */
+.detalle-view {
+    animation: fadeIn 0.5s ease;
+}
+
+.detalle-card {
+    background: var(--blanco);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--morado);
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.detalle-flex {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.detalle-img-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+.detalle-img-container img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.detalle-info {
+    flex: 2;
+    min-width: 300px;
+}
+
+.detalle-info h2 {
+    color: var(--morado);
+    font-size: 2.2rem;
+    margin-top: 0;
+}
+
+.detalle-info p {
+    line-height: 1.8;
+    color: #444;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .detalle-flex { flex-direction: column; }
+    .section-header h1 { font-size: 2rem; }
+}

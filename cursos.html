@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos y Terapias | AMA CHILE</title>
+    <link rel="stylesheet" href="styles/cursos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+<main class="main-content">
+    <header class="section-header">
+        <h1>Formación y Cursos</h1>
+        <div class="underline"></div>
+        <p>Postgrados, seminarios y capacitaciones con acreditación internacional.</p>
+    </header>
+    
+    <section id="lista-cursos-section">
+        <div class="grid-cursos" id="grid-cursos"></div>
+    </section>
+
+    <section id="detalle-curso" class="detalle-view" style="display:none;">
+        <div class="detalle-card">
+            <button class="btn-back" onclick="cerrarDetalle()">← Volver a la lista</button>
+            <div class="detalle-flex">
+                <div class="detalle-img-container">
+                    <img id="imagen-detalle" src="" alt="">
+                </div>
+                <div class="detalle-info">
+                    <h2 id="titulo-detalle"></h2>
+                    <div id="texto-detalle" class="texto-completo"></div>
+                    <div class="cta-form">
+                        <p><strong>¿Te interesa este curso?</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // CARGA DE HEADER Y FOOTER
+        async function cargarComponentes() {
+            try {
+                const h = await fetch('header.html');
+                document.getElementById('header-placeholder').innerHTML = await h.text();
+                const f = await fetch('footer.html');
+                document.getElementById('footer-placeholder').innerHTML = await f.text();
+            } catch (e) { console.error("Error cargando componentes", e); }
+        }
+        cargarComponentes();
+
+        // BASE DE DATOS DE CURSOS (Textos completos con backticks para multilínea)
+const cursos = [
+    { 
+        id: 1, 
+        titulo: "Formación de Medicina Antroposófica", 
+        desc: `Segunda promoción de la formación profesional en Chile (2023-2025). 
+        Acreditación internacional de la sección médica del @goetheanum_espanol.<br><br>
+        La medicina antroposófica es una medicina integrativa, que toma como base la medicina científica occidental y se amplía con la visión antroposófica. Esto implica incluir los aspectos de vitalidad, autocuidado, emocionales/anímicos y espirituales/identitarios.<br><br>
+        Este camino incluye actividades teóricas, prácticas, grupos de estudio, observación de plantas medicinales, euritmia y trabajo interior.`, 
+        img: "img/formacion-medica.jpg" 
+    },
+    { 
+        id: 2, 
+        titulo: "Seminario de Observación Goetheanística", 
+        desc: `Un curso fundamental para aprender el método de observación que usamos para cuestionarnos el mundo y el ser humano. <br><br>
+        A través de este seminario, los participantes desarrollan la capacidad de percibir los fenómenos de la naturaleza no solo de forma analítica, sino captando su esencia vital. Ideal para terapeutas, agrónomos y artistas interesados en la fenomenología.`, 
+        img: "img/goetheanismo.jpg" 
+    },
+    { 
+        id: 3, 
+        titulo: "Curso de Farmacopea y Sustancias Medicinales", 
+        desc: `Estudio profundo de los reinos de la naturaleza (mineral, vegetal y animal) y su relación con los órganos humanos. <br><br>
+        En este curso revisamos cómo las sustancias de la tierra se transforman en remedios antroposóficos a través de procesos rítmicos. Dirigido a médicos, farmacéuticos y profesionales del área de la salud con interés en terapias naturales.`, 
+        img: "img/farmacopea.jpg" 
+    },
+    { 
+        id: 4, 
+        titulo: "Diplomado en Pedagogía Curativa", 
+        desc: `Formación integral para trabajar con niños y jóvenes con necesidades de apoyo educativo especial. <br><br>
+        Basado en la visión de Rudolf Steiner, este diplomado entrega herramientas prácticas de artes plásticas, música y movimiento para equilibrar las dificultades en la vida anímica y el desarrollo de habilidades sociales en un ambiente amoroso y profesional.`, 
+        img: "img/pedagogia-curso.jpg" 
+    }
+];
+
+// El resto de tus funciones (renderizar, verMas, cerrarDetalle) se mantienen igual
+
+        // RENDERIZAR CARDS
+        const grid = document.getElementById('grid-cursos');
+        cursos.forEach(c => {
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="card-image" style="background-image: url('${c.img}')"></div>
+                    <div class="card-content">
+                        <h3>${c.titulo}</h3>
+                        <p>${c.desc.substring(0, 120)}...</p>
+                        <button class="btn-ver" onclick="verMas(${c.id})">Saber más</button>
+                    </div>
+                </div>`;
+        });
+
+        function verMas(id) {
+            const c = cursos.find(item => item.id === id);
+            document.getElementById('lista-cursos-section').style.display = 'none';
+            document.getElementById('detalle-curso').style.display = 'block';
+            
+            document.getElementById('titulo-detalle').innerText = c.titulo;
+            document.getElementById('imagen-detalle').src = c.img;
+            // Aquí pasamos el texto COMPLETO tal cual lo guardamos arriba
+            document.getElementById('texto-detalle').innerHTML = `<p>${c.desc}</p>`;
+            window.scrollTo(0,0);
+        }
+
+        function cerrarDetalle() {
+            document.getElementById('lista-cursos-section').style.display = 'block';
+            document.getElementById('detalle-curso').style.display = 'none';
+        }
+    </script>
+        <script src="js/header.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Colores de AMA Chile */
+:root {
+    --morado: #5D1A6F;
+    --amarillo: #E9A825;
+}
+
+.filter-container {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.btn-filter {
+    background: white;
+    border: 2px solid var(--morado);
+    color: var(--morado);
+    padding: 10px 25px;
+    margin: 5px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-filter.active, .btn-filter:hover {
+    background: var(--morado);
+    color: white;
+}
+
+.socios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.socio-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--amarillo);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.socio-card h3 {
+    margin: 0;
+    color: var(--morado);
+    font-size: 1.1rem;
+}
+
+.especialidad {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.socio-contact p {
+    font-size: 0.85rem;
+    margin: 5px 0;
+}
+
+.socio-contact a {
+    color: var(--morado);
+    text-decoration: none;
+}
+
+.socio-contact a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .btn-filter { width: 100%; }
+}

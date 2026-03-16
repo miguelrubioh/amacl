@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Socios | AMA CHILE</title>
+    <link rel="stylesheet" href="styles/cursos.css"> <link rel="stylesheet" href="styles/socios.css"> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-content">
+        <header class="section-header">
+            <h1>Cuerpo Médico y Socios</h1>
+            <div class="underline"></div>
+            <p>Conoce a los profesionales que integran nuestra asociación.</p>
+        </header>
+
+        <div class="filter-container">
+            <button class="btn-filter active" onclick="filtrarSocios('directos', this)">Socios Directos</button>
+            <button class="btn-filter" onclick="filtrarSocios('extraordinarios', this)">Miembros Extraordinarios</button>
+        </div>
+
+        <section class="container">
+            <div id="tabla-socios" class="socios-grid">
+                </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Cargar Header/Footer
+        async function cargarComponentes() {
+            try {
+                const h = await fetch('header.html');
+                document.getElementById('header-placeholder').innerHTML = await h.text();
+                const f = await fetch('footer.html');
+                document.getElementById('footer-placeholder').innerHTML = await f.text();
+            } catch (e) { console.error(e); }
+        }
+        cargarComponentes();
+
+        // Data de Socios
+        const socios = {
+            directos: [
+                { nombre: "Alejandra Muñoz Peña", esp: "Psiquiatría adultos", mail: "-", web: "www.gealys.cl" },
+                { nombre: "Ana María Duarte", esp: "Médica antroposófica adulto", mail: "-", web: "www.anamariaduarte.com" },
+                { nombre: "Ana María Toro Araya", esp: "Odontóloga antroposófica", mail: "anamariatoro.odontología@gmail.com", web: "-" },
+                { nombre: "Carina Vaca Zeller", esp: "Pediatra antroposófica", mail: "-", web: "www.yohanan.cl" },
+                { nombre: "Carmen Rodríguez Q.", esp: "Odontóloga antroposófica", mail: "-", web: "www.yohanan.cl" },
+                { nombre: "Ema Rui-Perez", esp: "Pediatra antroposófica", mail: "doctoraema@sabiduriadevida.cl", web: "www.sabiduriadevida.cl" },
+                { nombre: "Henry Beattie", esp: "Médico antroposófico adulto", mail: "info@drbeattie.cl", web: "www.drbeattie.cl" },
+                { nombre: "José Antonio Soto", esp: "Pediatra antroposófico", mail: "jasotolu@gmail.com", web: "-" },
+                { nombre: "Marina Acoria Garcia", esp: "Química farmacéutica", mail: "marina@alquimist.cl", web: "-" },
+                { nombre: "Mónica del Prado", esp: "Medicina Interna Antroposófica", mail: "-", web: "www.gealys.cl" },
+                { nombre: "Pablo Moche", esp: "Médico antroposófico adulto", mail: "pablomoche@gmail.com", web: "-" },
+                { nombre: "Pamela Torres", esp: "Pediatra antroposófica adulto", mail: "Pamelatorres99@gmail.com", web: "-" },
+                { nombre: "Pedro Felipe Swinburn", esp: "Médico adulto, salud mental", mail: "pedroswinburn@gmail.com", web: "-" },
+                { nombre: "Pedro Grandón", esp: "Médico antroposófico adulto", mail: "-", web: "www.gealys.cl" },
+                { nombre: "Rebeca Massai", esp: "Ginecólaga antroposófica", mail: "cmacquillea@gmail.com", web: "www.cmaquillea.cl" },
+                { nombre: "Socorro Cordeiro", esp: "Médica antroposófica adulto", mail: "-", web: "www.vivephoenix.cl" },
+                { nombre: "Patricia Gil", esp: "Química farmacéutica", mail: "patricia.cris.gil@gmail.com", web: "-" },
+                { nombre: "Valeria Carranza", esp: "Médica general", mail: "valeria.carranza@gmail.com", web: "www.rucanulan.cl" }
+            ],
+            extraordinarios: [
+                { nombre: "Franco Cid", esp: "Médico psiquiatra, Psicoterapeuta Antroposófico.", mail: "cidfranco@gmail.com", web: "-" },
+                { nombre: "Constanza Rivera", esp: "Fisiatra", mail: "cony.rivera@gmail.com", web: "-" },
+                { nombre: "Consuelo Muñoz", esp: "Médica General", mail: "consu.munozlh@gmail.com", web: "-" },
+                { nombre: "Pilar Espinosa", esp: "Médica General", mail: "pilarespinosa@gmail.com", web: "-" },
+                { nombre: "Gabriela Krisam", esp: "Médica General", mail: "dra.gabrielakrisam@gmail.com", web: "-" },
+                { nombre: "Mara Escobar", esp: "Psiquiatría", mail: "maramich@gmail.com", web: "www.yohanan.cl" },
+                { nombre: "Marcela Moenne", esp: "Pediatría", mail: "mmpacientes@gmail.com", web: "-" },
+                { nombre: "Mariana Orostegui", esp: "Psiquiatría", mail: "orostegui.mariana@gmail.com", web: "-" },
+                { nombre: "Matías Casanova", esp: "Médico General", mail: "matias.cassanova@gmail.com", web: "-" },
+                { nombre: "Patricio Donaire", esp: "Médico Familiar y Comunitario", mail: "patricio.donaire@gmail.com", web: "-" },
+                { nombre: "Simone Paulhammer", esp: "Ginecología y Obstetricia", mail: "simone180@gmail.com", web: "www.yohanan.cl" },
+                { nombre: "Valentina Leiva Ferrer", esp: "Psiquiatria infanto juvenil", mail: "vleiva@calvomackenna.cl", web: "www.yohanan.cl" },
+                { nombre: "Sebastián López Bosque", esp: "Médico general", mail: "sp.lopez@gmail.com", web: "-" }
+            ]
+        };
+
+        function filtrarSocios(tipo, btn) {
+            // Cambiar estado botones
+            document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const grid = document.getElementById('tabla-socios');
+            grid.innerHTML = '';
+
+            socios[tipo].forEach(s => {
+                grid.innerHTML += `
+                    <div class="socio-card">
+                        <div class="socio-info">
+                            <h3>${s.nombre}</h3>
+                            <span class="especialidad">${s.esp}</span>
+                        </div>
+                        <div class="socio-contact">
+                            ${s.mail !== '-' ? `<p><strong>Email:</strong> <a href="mailto:${s.mail}">${s.mail}</a></p>` : ''}
+                            ${s.web !== '-' ? `<p><strong>Web:</strong> <a href="http://${s.web}" target="_blank">${s.web}</a></p>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Carga inicial
+        filtrarSocios('directos', document.querySelector('.btn-filter'));
+    </script>
+        <script src="js/header.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

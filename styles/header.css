@@ -1,0 +1,174 @@
+/* --- Variables y Reseteo --- */
+:root {
+    --color-morado: #60156e;
+    --color-morado-hover: #4a1055;
+    --color-amarillo: #e8a91c;
+    --color-amarillo-hover: #d19616;
+    --color-texto: #333333;
+    --color-fondo-nav: #f8f9fa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+.main-header { background-color: #ffffff; width: 100%; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative;}
+
+/* --- Top Header --- */
+.header-top { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; max-width: 1400px; margin: 0 auto; }
+.logo a { text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+.logo-icon { font-size: 2rem; color: var(--color-amarillo); }
+.logo-text { font-size: 1.8rem; font-weight: 700; color: var(--color-morado); letter-spacing: 1px; }
+
+/* Botones Top */
+.header-actions { display: flex; gap: 1rem; align-items: center; }
+.btn { text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 25px; font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; display: flex; align-items: center; gap: 0.4rem; }
+.btn-insta { background-color: var(--color-morado); color: #ffffff; }
+.btn-insta:hover { background-color: var(--color-morado-hover); transform: translateY(-2px); }
+.btn-terapia { background-color: var(--color-amarillo); color: #ffffff; }
+.btn-terapia:hover { background-color: var(--color-amarillo-hover); transform: translateY(-2px); }
+
+/* Hamburguesa (Oculta en PC) */
+.menu-toggle { display: none; font-size: 1.8rem; color: var(--color-morado); cursor: pointer; }
+
+/* --- Bottom Header (Navegación) --- */
+.header-bottom { background-color: var(--color-fondo-nav); border-top: 1px solid #eaeaea; transition: all 0.3s ease;}
+
+/* AQUÍ ESTABA EL ERROR: Agregué el > para que no afecte al submenú */
+.main-nav > ul { display: flex; justify-content: center; gap: 2rem; list-style: none; max-width: 1400px; margin: 0 auto; }
+.main-nav > ul > li { position: relative; }
+.main-nav > ul > li > a { display: block; padding: 1rem 0; text-decoration: none; color: var(--color-texto); font-weight: 500; font-size: 0.95rem; transition: color 0.2s ease; }
+.main-nav > ul > li > a:hover { color: var(--color-morado); }
+.nav-arrow { font-size: 0.7rem; margin-left: 0.3rem; vertical-align: middle; transition: transform 0.3s; }
+.dropdown:hover .nav-arrow { transform: rotate(180deg); }
+
+/* --- MENÚ DESPLEGABLE MEJORADO Y CORREGIDO --- */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background-color: #ffffff;
+    min-width: 250px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    padding: 0.5rem 0;
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column; /* Obligamos a que sea vertical */
+    list-style: none;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.dropdown-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    color: var(--color-texto);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.dropdown-menu li a i {
+    color: var(--color-amarillo);
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #fcf7eb;
+    color: var(--color-morado);
+    padding-left: 1.8rem; /* Efecto deslizante solo en PC */
+}
+
+.dropdown-menu li a:hover i {
+    transform: scale(1.2);
+}
+
+/* --- RESPONSIVE (Celulares y Tablets) --- */
+@media (max-width: 992px) {
+    .header-top { padding: 1rem 2rem; }
+    .header-actions { display: none; }
+    
+    .menu-toggle { display: block; }
+    
+    .header-bottom {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+    
+    .header-bottom.active { display: block; }
+    
+    .main-nav > ul { flex-direction: column; gap: 0; padding: 1rem 0; }
+    .main-nav > ul > li { width: 100%; border-bottom: 1px solid #f0f0f0; }
+    .main-nav > ul > li > a { padding: 1rem 2rem; display: flex; justify-content: space-between;}
+    
+    .dropdown-menu {
+        position: static;
+        transform: none !important; /* Forzamos a que no se mueva */
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        background-color: #fafafa;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+        flex-direction: column;
+    }
+    
+    /* AQUÍ LA MAGIA: Matamos el efecto hover del escritorio que lo tiraba a la izquierda */
+    .dropdown:hover .dropdown-menu {
+        transform: none !important;
+    }
+    
+    .dropdown.active .dropdown-menu { display: flex; }
+    .dropdown.active .nav-arrow { transform: rotate(180deg); }
+    
+    .dropdown-menu li a { 
+        padding: 1rem 3rem; 
+    }
+
+    .dropdown-menu li a:hover {
+        padding-left: 3rem; 
+        background-color: #fcf7eb;
+    }
+}
+
+/* Clase para el efecto de entrada */
+body {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+/* Evitar que el header/footer salten al cargar */
+#header-container, #footer-container {
+    min-height: 80px; /* Dale una altura mínima aproximada para que no 'baile' la página */
+}
